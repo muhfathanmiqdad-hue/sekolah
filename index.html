@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | Sekolah Unggul</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    
+:root {
+  --navy: #10233F;
+  --navy2: #243B5A;
+  --gold: #C5A45D;
+  --ivory: #F5F3EE;
+  --ink: #17253A;
+  --muted: #687487;
+  --line: rgba(16, 35, 63, .12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+a {
+  text-decoration: none;
+}
+
+.text-gold { color: var(--gold) !important; }
+.bg-navy { background: var(--navy) !important; }
+.bg-navy2 { background: var(--navy2) !important; }
+.bg-ivory { background: var(--ivory) !important; }
+
+.btn-gold {
+  --bs-btn-color: var(--navy);
+  --bs-btn-bg: var(--gold);
+  --bs-btn-border-color: var(--gold);
+  --bs-btn-hover-color: var(--navy);
+  --bs-btn-hover-bg: #D8BA78;
+  --bs-btn-hover-border-color: #D8BA78;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(197, 164, 93, .25);
+}
+
+.btn-outline-gold {
+  --bs-btn-color: var(--gold);
+  --bs-btn-border-color: var(--gold);
+  --bs-btn-hover-color: var(--navy);
+  --bs-btn-hover-bg: var(--gold);
+  --bs-btn-hover-border-color: var(--gold);
+}
+
+.navbar {
+  background: rgba(16, 35, 63, .97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 12px;
+  margin-right: .55rem;
+  font-weight: 800;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, .82);
+  font-size: .93rem;
+  transition: color .25s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--gold);
+}
+
+/* Hero dan efek parallax */
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    linear-gradient(90deg,
+      rgba(10, 25, 46, .95),
+      rgba(16, 35, 63, .82) 48%,
+      rgba(16, 35, 63, .22)),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85")
+    center / cover fixed;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 130px;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 8rem 0 9rem;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: .78rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5.7vw, 5.3rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  max-width: 800px;
+}
+
+.hero p {
+  color: #E0E7EF;
+  max-width: 600px;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+
+/* Judul section */
+.section-pad {
+  padding: 5.5rem 0;
+}
+
+.section-kicker {
+  color: #9B7A36;
+  letter-spacing: .18em;
+  font-size: .75rem;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  color: var(--navy);
+  line-height: 1.12;
+}
+
+.section-lead {
+  color: var(--muted);
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+.gold-rule {
+  width: 58px;
+  height: 3px;
+  background: var(--gold);
+  margin: 1.2rem 0;
+}
+
+/* Kartu */
+.feature-card,
+.premium-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(16, 35, 63, .06);
+  height: 100%;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.feature-card:hover,
+.premium-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 48px rgba(16, 35, 63, .14);
+}
+
+.icon-box {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #F5EDDA;
+  color: var(--navy);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.image-panel {
+  min-height: 420px;
+  background: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85")
+    center / cover;
+  border-radius: 20px;
+  box-shadow: 18px 18px 0 #E7DCC1;
+}
+
+.news-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.stats-band {
+  background: linear-gradient(120deg, var(--navy), var(--navy2));
+  color: white;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  color: #D3DCE7;
+  font-size: .9rem;
+  margin-top: .6rem;
+}
+
+.cta-panel {
+  background: linear-gradient(120deg, #1A3457, var(--navy));
+  border: 1px solid rgba(197, 164, 93, .45);
+  border-radius: 22px;
+  color: white;
+  padding: 3rem;
+}
+
+/* Footer */
+footer {
+  background: #0B192C;
+  color: #D2DBE7;
+}
+
+footer a {
+  color: #D2DBE7;
+  transition: color .2s;
+}
+
+footer a:hover {
+  color: var(--gold);
+}
+
+.footer-heading {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Animasi muncul saat scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Halaman selain Home */
+.page-hero {
+  background:
+    linear-gradient(120deg, rgba(16, 35, 63, .97), rgba(36, 59, 90, .88)),
+    url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=80")
+    center / cover;
+  color: white;
+  padding: 8rem 0 4rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.org-card {
+  text-align: center;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  height: 100%;
+}
+
+.org-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid #F1E5C7;
+}
+
+.facility-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.form-control,
+.form-select {
+  padding: .8rem 1rem;
+  border-color: #DCE2E9;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 .2rem rgba(197, 164, 93, .18);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 600px;
+    background-attachment: scroll;
+  }
+
+  .hero-content {
+    padding: 7rem 0;
+  }
+
+  .section-pad {
+    padding: 4rem 0;
+  }
+
+  .cta-panel {
+    padding: 2rem;
+  }
+
+  .image-panel {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-xl navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <span class="brand-mark">S</span>
+      <span>SEKOLAH<span class="text-gold">.</span>
+        <small class="d-block text-white-50 fw-normal" style="font-size:10px">
+          EXCELLENCE & CHARACTER
+        </small>
+      </span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+      aria-label="Buka navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+        <li class="nav-item"><a class="nav-link" href="visi-misi.html">Visi & Misi</a></li>
+        <li class="nav-item"><a class="nav-link" href="struktur-organisasi.html">Struktur</a></li>
+        <li class="nav-item"><a class="nav-link" href="fasilitas.html">Fasilitas</a></li>
+        <li class="nav-item"><a class="nav-link" href="jurusan.html">Jurusan</a></li>
+        <li class="nav-item"><a class="nav-link" href="berita.html">Berita</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="ppdb.html">PPDB</a></li>
+        <li class="nav-item ms-xl-2">
+          <a class="btn btn-gold btn-sm px-3 mt-2 mt-xl-0" href="ppdb.html">
+            Daftar Sekarang ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="eyebrow mb-3">Pendidikan • Karakter • Masa Depan</div>
+      <h1>Membangun Generasi <span class="text-gold">Unggul</span> untuk Masa Depan.</h1>
+      <p class="mt-4 mb-4">
+        Lingkungan belajar inspiratif yang memadukan keunggulan akademik,
+        karakter, kreativitas, dan teknologi untuk menyiapkan pemimpin masa depan.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="ppdb.html" class="btn btn-gold btn-lg px-4">Daftar PPDB ↗</a>
+        <a href="profil.html" class="btn btn-outline-light btn-lg px-4">Jelajahi Sekolah</a>
+      </div>
+
+      <div class="row g-4 mt-5 pt-3">
+        <div class="col-4">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Tahun pengalaman</div>
+        </div>
+        <div class="col-4">
+          <div class="stat-number">1.2K</div>
+          <div class="stat-label">Alumni berprestasi</div>
+        </div>
+        <div class="col-4">
+          <div class="stat-number">35+</div>
+          <div class="stat-label">Tenaga pendidik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL SINGKAT -->
+  <section class="section-pad bg-ivory" id="tentang">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <div class="image-panel"></div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="section-kicker">Tentang sekolah</div>
+          <h2 class="section-title mt-2">Lebih dari sekadar tempat belajar.</h2>
+          <div class="gold-rule"></div>
+          <p class="section-lead">
+            Kami percaya pendidikan terbaik membentuk manusia yang berpengetahuan,
+            berkarakter, percaya diri, dan siap menghadapi perubahan dunia.
+          </p>
+          <div class="row g-3 mt-3">
+            <div class="col-sm-6">
+              <div class="d-flex gap-3">
+                <div class="icon-box">✦</div>
+                <div>
+                  <h6 class="fw-bold">Pembelajaran aktif</h6>
+                  <p class="small text-secondary">Belajar melalui eksplorasi dan kolaborasi.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex gap-3">
+                <div class="icon-box">⌂</div>
+                <div>
+                  <h6 class="fw-bold">Lingkungan suportif</h6>
+                  <p class="small text-secondary">Ruang tumbuh yang aman dan inspiratif.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="profil.html" class="btn btn-outline-dark mt-4">Kenali Sekolah Kami ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM UNGGULAN -->
+  <section class="section-pad" id="unggulan">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <div class="section-kicker">Keunggulan kami</div>
+        <h2 class="section-title mt-2">Pendidikan dengan tujuan yang jelas.</h2>
+        <p class="section-lead mx-auto">
+          Program terarah untuk mendukung potensi setiap peserta didik.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="feature-card p-4">
+            <div class="icon-box mb-4">◎</div>
+            <h5 class="fw-bold">Akademik Berkualitas</h5>
+            <p class="text-secondary">Menumbuhkan nalar kritis dan prestasi.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="feature-card p-4">
+            <div class="icon-box mb-4">✧</div>
+            <h5 class="fw-bold">Karakter & Kepemimpinan</h5>
+            <p class="text-secondary">Membangun integritas, disiplin, dan tanggung jawab.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="feature-card p-4">
+            <div class="icon-box mb-4">⌘</div>
+            <h5 class="fw-bold">Kreativitas & Teknologi</h5>
+            <p class="text-secondary">Mendorong inovasi dan literasi digital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="stats-band py-5">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Kelulusan</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Ekstrakurikuler</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-number">15</div>
+          <div class="stat-label">Mitra pendidikan</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-number">1:18</div>
+          <div class="stat-label">Rasio guru dan siswa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section class="section-pad bg-ivory" id="berita-preview">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+        <div>
+          <div class="section-kicker">Kabar sekolah</div>
+          <h2 class="section-title mt-2">Cerita dan pencapaian terbaru.</h2>
+        </div>
+        <a href="berita.html" class="btn btn-outline-dark">Lihat Semua Berita ↗</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <article class="premium-card">
+            <img class="news-img" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="Siswa belajar">
+            <div class="p-4">
+              <small class="text-gold fw-bold">AKADEMIK</small>
+              <h5 class="fw-bold mt-2">Mendorong budaya belajar sepanjang hayat</h5>
+              <p class="text-secondary small">Inisiatif pembelajaran aktif untuk siswa.</p>
+              <a href="berita.html" class="fw-semibold text-dark">Baca selengkapnya ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 reveal">
+          <article class="premium-card">
+            <img class="news-img" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80" alt="Kegiatan siswa">
+            <div class="p-4">
+              <small class="text-gold fw-bold">KEGIATAN</small>
+              <h5 class="fw-bold mt-2">Kolaborasi dan kreativitas siswa</h5>
+              <p class="text-secondary small">Siswa belajar menyampaikan gagasan dan bekerja bersama.</p>
+              <a href="berita.html" class="fw-semibold text-dark">Baca selengkapnya ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 reveal">
+          <article class="premium-card">
+            <img class="news-img" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Ruang kelas">
+            <div class="p-4">
+              <small class="text-gold fw-bold">FASILITAS</small>
+              <h5 class="fw-bold mt-2">Ruang belajar yang mendukung potensi</h5>
+              <p class="text-secondary small">Suasana belajar yang nyaman dan inspiratif.</p>
+              <a href="fasilitas.html" class="fw-semibold text-dark">Baca selengkapnya ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PPDB -->
+  <section class="py-5">
+    <div class="container">
+      <div class="cta-panel reveal d-lg-flex align-items-center justify-content-between gap-4">
+        <div>
+          <div class="eyebrow">Penerimaan peserta didik baru</div>
+          <h2 class="fw-bold mt-2">Masa depan hebat dimulai di sini.</h2>
+          <p class="mb-lg-0 text-white-50">Temukan lingkungan belajar yang tepat.</p>
+        </div>
+        <a href="ppdb.html" class="btn btn-gold btn-lg mt-3 mt-lg-0 px-4">Informasi PPDB ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4 pb-4">
+      <div class="col-lg-4">
+        <a class="navbar-brand text-white d-inline-flex align-items-center mb-3" href="index.html">
+          <span class="brand-mark">S</span> SEKOLAH<span class="text-gold">.</span>
+        </a>
+        <p class="text-white-50">Membentuk generasi berkarakter dan berprestasi.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Jelajahi</div>
+        <div class="d-grid gap-2 small">
+          <a href="profil.html">Profil Sekolah</a>
+          <a href="visi-misi.html">Visi & Misi</a>
+          <a href="struktur-organisasi.html">Struktur Organisasi</a>
+          <a href="fasilitas.html">Fasilitas</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Informasi</div>
+        <div class="d-grid gap-2 small">
+          <a href="jurusan.html">Jurusan</a>
+          <a href="berita.html">Berita</a>
+          <a href="galeri.html">Galeri</a>
+          <a href="ppdb.html">PPDB</a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Hubungi Kami</div>
+        <p class="small text-white-50">Jl. Pendidikan No. 10, Indonesia</p>
+        <p class="small text-white-50">Email: info@sekolah.sch.id</p>
+        <p class="small text-white-50">Telepon: (021) 1234-5678</p>
+      </div>
+    </div>
+    <hr class="border-secondary">
+    <div class="d-flex flex-wrap justify-content-between gap-2 small text-white-50">
+      <span>© <span data-current-year></span> Sekolah Unggul. Hak cipta dilindungi.</span>
+      <span>Dibuat dengan Bootstrap 5</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+    
+document.addEventListener("DOMContentLoaded", () => {
+  // Animasi elemen saat masuk ke layar
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(element => revealObserver.observe(element));
+  } else {
+    revealElements.forEach(element => element.classList.add("visible"));
+  }
+
+  // Scrollspy untuk menu navbar pada halaman yang memiliki section ber-ID
+  const navLinks = document.querySelectorAll(".navbar .nav-link");
+  const sections = document.querySelectorAll("main section[id]");
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const spyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach(section => spyObserver.observe(section));
+  }
+
+  // Tahun otomatis di footer
+  document.querySelectorAll("[data-current-year]").forEach(element => {
+    element.textContent = new Date().getFullYear();
+  });
+
+  // Formulir demo: belum mengirim data ke server
+  document.querySelectorAll("form[data-demo-form]").forEach(form => {
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const feedback = form.querySelector(".form-feedback");
+
+      if (feedback) {
+        feedback.classList.remove("d-none");
+        feedback.textContent =
+          "Terima kasih! Formulir demo berhasil divalidasi. " +
+          "Hubungkan ke backend agar data dapat diterima sekolah.";
+      }
+
+      form.reset();
+    });
+  });
+});
+
+</script>
+</body>
+</html>
